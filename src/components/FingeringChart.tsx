@@ -1,19 +1,14 @@
 import { getFilteredNotes } from '../data/keySignatures'
 import { OctaveNoteMap } from './types'
-import fingeringsData from '../data/fingeringsData'
+import { fingeringsData } from '../data/fingeringsData'
+import { NoteDisplay } from '../types'
+import { FingerOpening } from '../types'
 
 const NOTE_ORDER = ['C', 'D', 'E', 'F', 'G', 'A', 'B'] as const
 const NOTE_INDEX: Record<string, number> = NOTE_ORDER.reduce((acc, note, idx) => ({ ...acc, [note]: idx }), {} as any)
 
 interface Props {
   selectedKey: string
-}
-
-interface NoteDisplay {
-  noteId: string
-  noteChar: string
-  octave: number
-  opening: string
 }
 
 function FingeringChart({ selectedKey }: Props) {
@@ -29,7 +24,7 @@ function FingeringChart({ selectedKey }: Props) {
     return noteCharIndexA - noteCharIndexB
   })
 
-  const FingeringCell = ({ noteId, opening }: { noteId: string; opening: string }) => {
+  const FingeringCell = ({ noteId, opening }: { noteId: string; opening: FingerOpening }) => {
     const isThumb = opening === 'open' || opening === '1'
     return (
       <div className="relative inline-block w-6 h-6 rounded-full" aria-label={`Fingering for note ${noteId}`}>
@@ -61,7 +56,7 @@ function FingeringChart({ selectedKey }: Props) {
           noteId,
           noteChar: note.noteChar,
           octave: note.octave,
-          opening: fingering ? (fingering.opening as string) : 'open',
+          opening: fingering ? (fingering.opening as FingerOpening) : 'open',
         }
       })}
     </div>

@@ -1,7 +1,7 @@
 // Recorder fingerings data
 // Structure: octave contains notes, each note contains array of fingerings
 
-import { Fingering } from '@/types'
+import { Fingering, NoteChar } from '@/types'
 
 // Recorder fingerings for common notes across different ranges
 // thumb = thumb hole, finger[0-4] = holes 1-4 (from top), finger[5] = bell (usually)

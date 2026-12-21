@@ -40,5 +40,5 @@ export type OctaveNoteMap = {
 }
 
 // Re-export everything from data module
-export * from './data/types'
-export { KEY_SIGNATURES, getAlteredNotes, getFilteredNotes, getAllNotes, getNoteFingerings, getNoteFingeringsAllOctaves } from './data/keySignatures'
+export * from '../data/types'
+export { KEY_SIGNATURES, getAlteredNotes, getFilteredNotes, getAllNotes, getNoteFingerings, getNoteFingeringsAllOctaves } from '../data/keySignatures'

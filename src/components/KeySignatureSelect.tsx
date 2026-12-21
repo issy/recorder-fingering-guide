@@ -1,5 +1,6 @@
-import { ChangeEvent } from 'react'
+import { ChangeEvent, useState } from 'react'
 import { KEY_SIGNATURES } from '../data/keySignatures'
+import { NoteChar } from '../data/types'
 
 interface Props {
   selectedKey: string
