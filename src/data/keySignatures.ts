@@ -133,7 +133,9 @@ export const KEY_SIGNATURES: KeySignatureData[] = [
       B: 'Bb',
     },
   },
-]
+];
+export default KEY_SIGNATURES;
+
 
 export function getAlteredNotes(key: string): Record<NoteChar, string> {
   return KEY_SIGNATURES.find((k) => k.key === key)?.alteredNotes || {}

@@ -33,7 +33,9 @@ export const fingeringsData: Record<string, Fingering[]> = {
     { note: 'F', octave: 7, opening: '2' as const },
     { note: 'G', octave: 7, opening: '4' as const },
   ],
-} as const
+} as const;
+export default fingeringsData
+
 
 // Export for type checking
 export type FingeringData = typeof fingeringsData
