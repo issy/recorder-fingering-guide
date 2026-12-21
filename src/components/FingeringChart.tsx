@@ -1,8 +1,8 @@
 import { getFilteredNotes } from '@/data/keySignatures'
-import { NoteChar, FingerOpening, Note } from '@/types'
+import { NoteChar, FingerOpening } from '@/types'
 import { fingeringsData } from '@/data/fingeringsData'
 
-const NOTE_ORDER = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'Bb', 'Db', 'Eb', 'Ab', 'Gb', 'Cb', 'F', 'F#', 'G#', 'A#', 'E#', 'D#'] as const
+const NOTE_ORDER = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'Bb', 'Db', 'Eb', 'Ab', 'Gb', 'Cb', 'F#', 'G#', 'A#', 'E#', 'D#'] as const
 const NOTE_INDEX: Record<string, number> = NOTE_ORDER.reduce((acc, note, idx) => ({ ...acc, [note]: idx }), {} as Record<string, number>)
 
 const OCTAVE_ORDER: Record<number, number> = { 3: 3, 4: 4, 5: 5, 6: 6, 7: 7 }
@@ -30,8 +30,8 @@ function FingeringChart({ selectedKey }: Props) {
 
   return (
     <div className="fingering-chart">
-      {sortedNotes.map((note) => (
-        <div key={note.noteId + note.octave + note.noteChar} className="fingering-card">
+      {sortedNotes.map((note: NoteDisplay) => (
+        <div key={note.noteId.toString() + note.octave + note.noteChar} className="fingering-card">
           <div className="fingering-card-header">
             <span className="note-name">{note.noteChar}</span>
             {note.octave === 4 && <span className="note-number">4</span>}

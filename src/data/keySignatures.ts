@@ -2,13 +2,13 @@
 // Maps key signatures to altered notes
 // When a key is selected, notes in the "altered" set will be filtered out
 
-import { NoteChar } from '@/types'
+import { NoteChar, FingerOpening } from '@/types'
 import { fingeringsData } from './fingeringsData'
 
 export interface KeySignatureData {
   key: string
   description: string
-  alteredNotes: Record<string, string> // Using Record<string> instead of Record<NoteChar, string>
+  alteredNotes: Record<string, string>
 }
 
 export const KEY_SIGNATURES: KeySignatureData[] = [
@@ -133,7 +133,7 @@ export const KEY_SIGNATURES: KeySignatureData[] = [
       B: 'Bb',
     },
   },
-];
+]
 
 export default KEY_SIGNATURES;
 
@@ -142,7 +142,7 @@ export function getAlteredNotes(key: string): Record<string, string> {
 }
 
 // Get fingerings for notes filtered by selected key signature
-export function getFilteredNotes(selectedKey: string): { noteId: number; note: string; octave: number; opening: string }[] {
+export function getFilteredNotes(selectedKey: string): { noteId: number; note: string; octave: number; opening: FingerOpening }[] {
   const alteredNotes = getAlteredNotes(selectedKey)
 
   // Get all notes in the selected key
@@ -166,29 +166,27 @@ export function getFilteredNotes(selectedKey: string): { noteId: number; note: s
     })
   }
 
-  // Filter our data to only include notes in the selected key
-  const results: { noteId: number; note: string; octave: number; opening: string }[] = Object.keys(fingeringsData).map(octave => {
-    const octNotes = fingeringsData[octave]
-    const octNoteKeys = octNotes.map((n: any) => n.note)
-    const filteredNotes = octNoteKeys
-      .filter((n: string) => keyNotes.includes(n))
-      .map((note: string) => {
-        const fingering = fingeringsData[octave].find((f: any) => f.note === note)
-        return {
-          ...fingering,
-          noteId: parseInt(octave),
-          octave: parseInt(octave),
-        }
-      })
-    return { octave: parseInt(octave), notes: filteredNotes }
-  }).filter((o: any) => o.notes.length > 0)
+  const allNotes: { noteId: number; note: string; octave: number; opening: FingerOpening }[] = []
 
-  // Extract just the notes (not grouped by octave)
-  const allNoteResults = results.flatMap(r => r.notes.map(n => ({
-    ...n,
-    octave: r.octave,
-    noteId: r.octave.toString(),
-  })))
+  // Iterate through octaves 4-7
+  for (const octaveStr in fingeringsData) {
+    const octave = parseInt(octaveStr)
+    if (octave < 4 || octave > 7) continue
 
-  return allNoteResults
+    const octaveData = fingeringsData[octaveStr] || []
+
+    // For each octave, add notes that are in our key
+    octaveData.forEach((fingering) => {
+      if (keyNotes.includes(fingering.note)) {
+        allNotes.push({
+          noteId: octave,
+          note: fingering.note,
+          octave,
+          opening: fingering.opening,
+        })
+      }
+    })
+  }
+
+  return allNotes
 }
