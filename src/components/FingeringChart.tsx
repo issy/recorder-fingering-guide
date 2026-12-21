@@ -1,15 +1,19 @@
-import { getFilteredNotes, KEY_SIGNATURES } from '@/data/keySignatures'
-import { Note, Octave, FingerOpening, KeySignature, NoteChar } from '@/types'
+import { getFilteredNotes } from '../data/keySignatures'
+import { OctaveNoteMap } from './types'
+import fingeringsData from '../data/fingeringsData'
+
+const NOTE_ORDER = ['C', 'D', 'E', 'F', 'G', 'A', 'B'] as const
+const NOTE_INDEX: Record<string, number> = NOTE_ORDER.reduce((acc, note, idx) => ({ ...acc, [note]: idx }), {} as any)
 
 interface Props {
-  selectedKey: KeySignature
+  selectedKey: string
 }
 
 interface NoteDisplay {
   noteId: string
-  noteChar: NoteChar
+  noteChar: string
   octave: number
-  opening: FingerOpening
+  opening: string
 }
 
 function FingeringChart({ selectedKey }: Props) {
@@ -20,29 +24,26 @@ function FingeringChart({ selectedKey }: Props) {
     if (a.octave !== b.octave) {
       return b.octave - a.octave
     }
-    const noteCharIndexA = (a.noteChar as unknown as Record<string, number>).[a.noteChar]
-    const noteCharIndexB = (b.noteChar as unknown as Record<string, number>)[b.noteChar]
+    const noteCharIndexA = NOTE_INDEX[a.noteChar]
+    const noteCharIndexB = NOTE_INDEX[b.noteChar]
     return noteCharIndexA - noteCharIndexB
   })
 
-  const FingeringCell = ({ noteId, opening }: { noteId: string; opening: FingerOpening }) => {
+  const FingeringCell = ({ noteId, opening }: { noteId: string; opening: string }) => {
     const isThumb = opening === 'open' || opening === '1'
     return (
-      <div
-        className={`
-          relative inline-block w-6 h-6 rounded-full
-          ${isThumb
-            ? 'bg-recorder-wood finger-thumb'
-            : opening === 'open'
-              ? 'bg-recorder-50 ring-recorder-200 ring-2'
-              : 'bg-finger-index finger-white'
-          }
-          ${opening === 'open' ? 'border-recorder-400' : ''}
-        `}
-      >
-        {opening !== 'open' && (
-          <span className="absolute inset-0 flex items-center justify-center text-[8px] font-semibold">
-            {opening === '1' ? '👤' : opening}
+      <div className="relative inline-block w-6 h-6 rounded-full" aria-label={`Fingering for note ${noteId}`}>
+        {isThumb ? (
+          <span className="bg-recorder-wood finger-thumb text-finger-index text-xs px-1 rounded-full border border-recorder-600">
+            {opening === 'open' ? 'open' : opening}
+          </span>
+        ) : opening === 'open' ? (
+          <span className="bg-recorder-50 ring-recorder-200 ring-2 border-recorder-300 rounded-full">
+            open
+          </span>
+        ) : (
+          <span className="bg-finger-index finger-white rounded-full border">
+            {opening === '1' ? '1' : opening}
           </span>
         )}
       </div>
@@ -51,14 +52,16 @@ function FingeringChart({ selectedKey }: Props) {
 
   return (
     <div className="fingering-chart">
-      {sortedNotes.map((note): NoteDisplay => {
-        const fingeringData = fingeringsData[note.noteId]
-        const fingering = fingeringData.find(f => f.note === note.noteChar)
+      {sortedNotes.map((note: NoteDisplay) => {
+        const noteId = note.noteId.toString()
+        const noteFingerings = fingeringsData[noteId] || []
+        const fingering = noteFingerings.find((f: any) => f.note === note.noteChar)
+
         return {
-          noteId: note.noteId.toString(),
+          noteId,
           noteChar: note.noteChar,
           octave: note.octave,
-          opening: fingering ? (fingering.opening as FingerOpening) : 'open',
+          opening: fingering ? (fingering.opening as string) : 'open',
         }
       })}
     </div>
