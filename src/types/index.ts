@@ -33,4 +33,4 @@ export type FingeringDataEntry = {
 }
 
 // Re-export everything from data module
-export { KEY_SIGNATURES, getAlteredNotes, getFilteredNotes, getAllNotes, getNoteFingerings, getNoteFingeringsAllOctaves } from '../data/keySignatures'
+export * from '../data/types'

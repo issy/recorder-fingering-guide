@@ -7,18 +7,14 @@ const NOTE_INDEX: Record<string, number> = NOTE_ORDER.reduce((acc, note, idx) =>
 
 const OCTAVE_ORDER: Record<number, number> = { 3: 3, 4: 4, 5: 5, 6: 6, 7: 7 }
 
-interface Props {
-  selectedKey: string
-}
-
 interface NoteDisplay {
   noteId: number
-  noteChar: string
+  note: string
   octave: number
   opening: FingerOpening
 }
 
-function FingeringChart({ selectedKey }: Props) {
+function FingeringChart({ selectedKey }: { selectedKey: string }) {
   const filteredNotes = getFilteredNotes(selectedKey)
 
   // Sort by octave (descending), then by note char (ascending)
@@ -30,10 +26,10 @@ function FingeringChart({ selectedKey }: Props) {
 
   return (
     <div className="fingering-chart">
-      {sortedNotes.map((note: NoteDisplay) => (
-        <div key={note.noteId.toString() + note.octave + note.noteChar} className="fingering-card">
+      {sortedNotes.map((note) => (
+        <div key={note.noteId.toString() + note.octave + note.note} className="fingering-card">
           <div className="fingering-card-header">
-            <span className="note-name">{note.noteChar}</span>
+            <span className="note-name">{note.note}</span>
             {note.octave === 4 && <span className="note-number">4</span>}
           </div>
           <div className="fingering-card-content">
