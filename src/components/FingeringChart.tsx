@@ -23,7 +23,7 @@ function FingeringChart({ selectedKey }: Props) {
 
   return (
     <div className="fingering-chart">
-      {sortedNotes.map((note, idx) => (
+      {sortedNotes.map((note) => (
         <div key={note.noteId + note.octave + note.noteChar} className="fingering-card">
           <div className="fingering-card-header">
             <span className="note-name">{note.noteChar}</span>
