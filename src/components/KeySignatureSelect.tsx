@@ -1,5 +1,4 @@
-import { ChangeEvent, useState } from 'react'
-import { KEY_SIGNATURES } from '../data/keySignatures'
+import { ChangeEvent } from 'react'
 import { NoteChar } from '../data/types'
 
 const KEY_SIGNATURE_OPTIONS: { key: string; label: string; description: string }[] = [

@@ -2,7 +2,7 @@
 // Maps key signatures to altered notes
 // When a key is selected, notes in the "altered" set will be filtered out
 
-import { NoteChar, FingerOpening } from '@/types'
+import { FingerOpening } from '@/types'
 import { fingeringsData } from './fingeringsData'
 
 export interface KeySignatureData {
