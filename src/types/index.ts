@@ -1,6 +1,7 @@
 // Types for Recorder Guide app
 
-export type NoteChar = 'C' | 'D' | 'E' | 'F' | 'G' | 'A' | 'B'
+export type NoteChar = 'C' | 'D' | 'E' | 'F' | 'G' | 'A' | 'B' | 'Bb' | 'Db' | 'Eb' | 'Ab' | 'Gb' | 'Cb' | 'F#' | 'G#' | 'A#' | 'E#' | 'D#'
+
 export type NoteNumber = 3 | 4 | 5 | 6 | 7
 export type Octave = NoteNumber
 export type OctaveNumber = 4 | 5 | 6

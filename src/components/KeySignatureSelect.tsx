@@ -2,12 +2,7 @@ import { ChangeEvent, useState } from 'react'
 import { KEY_SIGNATURES } from '../data/keySignatures'
 import { NoteChar } from '../data/types'
 
-interface Props {
-  selectedKey: string
-  onSelectKey: (key: string) => void
-}
-
-const KEY_SIGNATURE_OPTIONS = [
+const KEY_SIGNATURE_OPTIONS: { key: string; label: string; description: string }[] = [
   { key: 'C', label: 'C', description: 'No sharps or flats (default)' },
   { key: 'G', label: 'G', description: '1 sharp' },
   { key: 'D', label: 'D', description: '2 sharps' },
@@ -20,7 +15,12 @@ const KEY_SIGNATURE_OPTIONS = [
   { key: 'Db', label: 'Db', description: '5 flats' },
   { key: 'Gb', label: 'Gb', description: '6 flats' },
   { key: 'Cb', label: 'Cb', description: '7 flats' },
-] as const
+]
+
+interface Props {
+  selectedKey: string
+  onSelectKey: (key: string) => void
+}
 
 function KeySignatureSelect({ selectedKey, onSelectKey }: Props) {
   const handleSelect = (event: ChangeEvent<HTMLSelectElement>) => {

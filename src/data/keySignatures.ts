@@ -2,13 +2,13 @@
 // Maps key signatures to altered notes
 // When a key is selected, notes in the "altered" set will be filtered out
 
-import { NoteChar, KeySignature } from '@/types'
+import { NoteChar } from '@/types'
 import { fingeringsData } from './fingeringsData'
 
 export interface KeySignatureData {
   key: string
   description: string
-  alteredNotes: Record<NoteChar, string>
+  alteredNotes: Record<string, string> // Using Record<string> instead of Record<NoteChar, string>
 }
 
 export const KEY_SIGNATURES: KeySignatureData[] = [
@@ -134,15 +134,15 @@ export const KEY_SIGNATURES: KeySignatureData[] = [
     },
   },
 ];
+
 export default KEY_SIGNATURES;
 
-
-export function getAlteredNotes(key: string): Record<NoteChar, string> {
+export function getAlteredNotes(key: string): Record<string, string> {
   return KEY_SIGNATURES.find((k) => k.key === key)?.alteredNotes || {}
 }
 
 // Get fingerings for notes filtered by selected key signature
-export function getFilteredNotes(selectedKey: KeySignature): { noteId: number; note: string; octave: number; opening: FingerOpening }[] {
+export function getFilteredNotes(selectedKey: string): { noteId: number; note: string; octave: number; opening: string }[] {
   const alteredNotes = getAlteredNotes(selectedKey)
 
   // Get all notes in the selected key
@@ -167,7 +167,7 @@ export function getFilteredNotes(selectedKey: KeySignature): { noteId: number; n
   }
 
   // Filter our data to only include notes in the selected key
-  const results: { noteId: number; note: string; octave: number; opening: FingerOpening }[] = Object.keys(fingeringsData).map(octave => {
+  const results: { noteId: number; note: string; octave: number; opening: string }[] = Object.keys(fingeringsData).map(octave => {
     const octNotes = fingeringsData[octave]
     const octNoteKeys = octNotes.map((n: any) => n.note)
     const filteredNotes = octNoteKeys
