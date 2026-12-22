@@ -1,11 +1,11 @@
-import { useState } from 'react'
-import './App.css'
-import KeySignatureSelect from './components/KeySignatureSelect'
-import FingeringChart from './components/FingeringChart'
-import Header from './components/Header'
+import { useState } from "react";
+import "./App.css";
+import KeySignatureSelect from "./components/KeySignatureSelect";
+import FingeringChart from "./components/FingeringChart";
+import Header from "./components/Header";
 
 function App() {
-  const [selectedKey, setSelectedKey] = useState('C')
+  const [selectedKey, setSelectedKey] = useState("C");
 
   return (
     <div className="app">
@@ -14,10 +14,7 @@ function App() {
         <section className="key-section">
           <h2>Select Key Signature</h2>
           <p className="key-hint">Choose the key you are playing in to see relevant notes</p>
-          <KeySignatureSelect
-            selectedKey={selectedKey}
-            onSelectKey={setSelectedKey}
-          />
+          <KeySignatureSelect selectedKey={selectedKey} onSelectKey={setSelectedKey} />
         </section>
         <section className="fingering-section">
           <h2>Fingering Chart</h2>
@@ -26,7 +23,7 @@ function App() {
         </section>
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

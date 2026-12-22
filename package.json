@@ -1,13 +1,13 @@
 {
   "name": "recorder-fingering-guide",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint && oxfmt -c",
-    "lint:fix": "oxlint --fix && oxfmt -w",
+    "lint": "oxlint && oxfmt --check",
+    "lint:fix": "oxlint --fix && oxfmt --write",
     "preview": "vite preview"
   },
   "dependencies": {
