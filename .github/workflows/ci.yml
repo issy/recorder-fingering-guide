@@ -11,22 +11,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - name: Setup Node.js with mise
+      - name: Setup Mise
         run: |
-          # Setup Node.js 24.24.0 using mise (from mise.toml: node = "24.24.0", npm = "11.17.0")
-          mise install --node
-          mise exec --node node --version
-          mise exec --node -- npm --version
+          mise install
 
       - name: Install dependencies
         run: |
-          # Install all dependencies using the locked versions from mise.toml
           npm ci
 
       - name: Build the app
         run: npm run build
 
       - name: Run oxlint
-        run: npx oxlint -D .
+        run: npm run lint
