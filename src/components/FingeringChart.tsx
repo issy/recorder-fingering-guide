@@ -1,5 +1,4 @@
 import { getFilteredNotes } from '@/data/keySignatures'
-import { FingerOpening } from '@/types'
 
 const NOTE_ORDER = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'Bb', 'Db', 'Eb', 'Ab', 'Gb', 'Cb', 'F#', 'G#', 'A#', 'E#', 'D#'] as const
 const NOTE_INDEX: Record<string, number> = NOTE_ORDER.reduce((acc, note, idx) => ({ ...acc, [note]: idx }), {} as Record<string, number>)

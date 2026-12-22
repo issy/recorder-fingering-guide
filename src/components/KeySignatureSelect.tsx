@@ -1,5 +1,4 @@
 import { ChangeEvent } from 'react'
-import { NoteChar } from '../data/types'
 
 const KEY_SIGNATURE_OPTIONS: { key: string; label: string; description: string }[] = [
   { key: 'C', label: 'C', description: 'No sharps or flats (default)' },
