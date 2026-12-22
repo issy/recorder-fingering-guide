@@ -11,7 +11,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@v5
+        with:
+          version: 2026.3.10
+          log_level: debug
+          mise_env: ci
 
       - name: Setup Mise
         run: |
