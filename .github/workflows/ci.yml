@@ -13,14 +13,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
+      - name: Setup Node.js with mise
+        run: |
+          # Setup Node.js 24.24.0 using mise (from mise.toml: node = "24.24.0", npm = "11.17.0")
+          mise install --node
+          mise exec --node node --version
+          mise exec --node -- npm --version
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          # Install all dependencies using the locked versions from mise.toml
+          npm ci
 
       - name: Build the app
         run: npm run build
